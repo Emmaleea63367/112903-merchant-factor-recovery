@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "id": "manager",
+      "account": "mr-4",
+      "merchant": "cobalt",
+      "credential": "auth-original",
+      "person": "p-21"
+    },
+    {
+      "id": "team",
+      "account": "clerk-9",
+      "merchant": "cobalt",
+      "credential": "auth-clerk",
+      "person": "p-92"
+    },
+    {
+      "id": "corp-p",
+      "role": "company-contact",
+      "person": "p-39"
+    },
+    {
+      "id": "shift-p",
+      "role": "duty-lead",
+      "person": "p-39"
+    },
+    {
+      "id": "shift-q",
+      "role": "duty-lead",
+      "person": "p-48"
+    }
+  ]
+}

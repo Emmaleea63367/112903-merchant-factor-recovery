@@ -1,0 +1,18 @@
+{
+  "records": [
+    {
+      "id": "risk-1",
+      "account": "mr-4",
+      "credential": "auth-original",
+      "kind": "lost",
+      "at": "2030-04-18T09:04:00Z"
+    },
+    {
+      "id": "risk-2",
+      "account": "mr-4",
+      "credential": "auth-original",
+      "kind": "stolen",
+      "at": "2030-04-18T09:15:00Z"
+    }
+  ]
+}

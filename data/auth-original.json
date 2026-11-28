@@ -1,0 +1,10 @@
+{
+  "records": [
+    {
+      "id": "enroll-o",
+      "account": "mr-4",
+      "credential": "auth-original",
+      "userVerified": true
+    }
+  ]
+}

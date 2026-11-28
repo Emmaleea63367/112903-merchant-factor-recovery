@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "id": "corp-1",
+      "account": "mr-4",
+      "actor": "corp-p",
+      "request": "recovery-1",
+      "credential": "auth-replacement",
+      "at": "2030-04-18T09:10:00Z"
+    },
+    {
+      "id": "corp-2",
+      "account": "mr-4",
+      "actor": "corp-p",
+      "request": "recovery-2",
+      "credential": "auth-other",
+      "at": "2030-04-18T09:11:00Z"
+    },
+    {
+      "id": "corp-w",
+      "retracts": "corp-1",
+      "at": "2030-04-18T09:14:00Z"
+    }
+  ]
+}

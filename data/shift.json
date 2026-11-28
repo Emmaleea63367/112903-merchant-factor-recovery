@@ -1,0 +1,20 @@
+{
+  "records": [
+    {
+      "id": "shift-1",
+      "account": "mr-4",
+      "actor": "shift-p",
+      "request": "recovery-1",
+      "credential": "auth-replacement",
+      "at": "2030-04-18T09:12:00Z"
+    },
+    {
+      "id": "shift-2",
+      "account": "mr-4",
+      "actor": "shift-q",
+      "request": "recovery-1",
+      "credential": "auth-replacement",
+      "at": "2030-04-18T09:13:00Z"
+    }
+  ]
+}

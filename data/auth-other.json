@@ -1,0 +1,10 @@
+{
+  "records": [
+    {
+      "id": "enroll-b",
+      "request": "recovery-2",
+      "credential": "auth-other",
+      "userVerified": true
+    }
+  ]
+}

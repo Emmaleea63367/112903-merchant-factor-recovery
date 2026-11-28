@@ -1,0 +1,10 @@
+{
+  "records": [
+    {
+      "id": "enroll-c",
+      "account": "clerk-9",
+      "credential": "auth-clerk",
+      "userVerified": true
+    }
+  ]
+}

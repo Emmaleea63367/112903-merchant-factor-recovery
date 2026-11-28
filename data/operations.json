@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "id": "manager-session",
+      "account": "mr-4",
+      "kind": "session",
+      "credential": "auth-original",
+      "generation": "before-loss",
+      "at": "2030-04-18T09:01:00Z"
+    },
+    {
+      "id": "clerk-session",
+      "account": "clerk-9",
+      "kind": "session",
+      "credential": "auth-clerk",
+      "generation": "normal",
+      "at": "2030-04-18T09:01:10Z"
+    },
+    {
+      "id": "pending-confirmation",
+      "account": "mr-4",
+      "credential": "auth-original",
+      "action": "change-settlement-contact",
+      "issuedAt": "2030-04-18T09:02:10Z",
+      "consumedAt": null
+    },
+    {
+      "id": "old-confirmation",
+      "account": "mr-4",
+      "credential": "auth-original",
+      "action": "change-settlement-contact",
+      "issuedAt": "2030-04-18T09:02:30Z",
+      "consumedAt": "2030-04-18T09:03:00Z"
+    }
+  ]
+}

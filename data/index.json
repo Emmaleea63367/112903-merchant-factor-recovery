@@ -1,0 +1,46 @@
+[
+  {
+    "id": "directory",
+    "actions": []
+  },
+  {
+    "id": "contacts",
+    "actions": []
+  },
+  {
+    "id": "shift",
+    "actions": []
+  },
+  {
+    "id": "auth-original",
+    "actions": [
+      "proof"
+    ]
+  },
+  {
+    "id": "auth-clerk",
+    "actions": [
+      "proof"
+    ]
+  },
+  {
+    "id": "auth-replacement",
+    "actions": [
+      "proof"
+    ]
+  },
+  {
+    "id": "auth-other",
+    "actions": [
+      "proof"
+    ]
+  },
+  {
+    "id": "security",
+    "actions": []
+  },
+  {
+    "id": "operations",
+    "actions": []
+  }
+]
