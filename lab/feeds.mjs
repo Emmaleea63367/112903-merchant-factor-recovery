@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { createPublicKey, generateKeyPairSync, sign } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
 
 function send(response, status, data) {
   response.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
@@ -25,8 +26,8 @@ function signed(issuer, record, privateKey) {
   return { issuer, payload, signature };
 }
 
-export async function openFeeds(port = 0) {
-  const dir = new URL('../data/', import.meta.url);
+export async function openFeeds(port = 0, { dataDir = null, reload = false } = {}) {
+  const dir = dataDir ? pathToFileURL(resolve(String(dataDir)) + '/') : new URL('../data/', import.meta.url);
   const index = JSON.parse(await readFile(new URL('index.json', dir), 'utf8'));
   const sources = new Map();
   for (const { id, actions = [] } of index) {
@@ -35,9 +36,17 @@ export async function openFeeds(port = 0) {
     sources.set(id, {
       actions,
       key,
+      id,
       records: data.records,
       publicKey: createPublicKey(key).export({ format: 'jwk' }),
     });
+  }
+  // 演练用：每次读取都重新解析本地合成记录文件，便于测试在办理过程中
+  // 追加“更新 / 撤回”记录。资料服务仍然只读，不接受任何写入请求。
+  async function recordsOf(source) {
+    if (!reload) return source.records;
+    const data = JSON.parse(await readFile(new URL(source.id + '.json', dir), 'utf8'));
+    return data.records;
   }
   const server = createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
@@ -59,7 +68,8 @@ export async function openFeeds(port = 0) {
       send(response, 200, source.publicKey);
     } else if (request.method === 'GET' && resource === 'records') {
       const reference = recordId && decodeURIComponent(recordId);
-      const records = source.records.filter(record => !reference || record.id === reference);
+      const all = await recordsOf(source);
+      const records = all.filter(record => !reference || record.id === reference);
       if (reference && !records.length) send(response, 404, { error: '没有找到该记录' });
       else send(response, 200, records.map(record => signed(id, record, source.key)));
     } else if (request.method === 'POST' && resource === 'proof' && !recordId && source.actions.includes('proof')) {
@@ -70,7 +80,15 @@ export async function openFeeds(port = 0) {
           return;
         }
         const record = { challenge, context };
-        if (typeof source.records[0]?.userVerified === 'boolean') record.userVerified = source.records[0].userVerified;
+        const current = await recordsOf(source);
+        const registration = current[0];
+        // 签认覆盖哪次登记：候选密钥来源的登记报文编号随签认一起返回。
+        if (typeof registration?.id === 'string' && source !== 'auth-original') {
+          record.registration = registration.id;
+        }
+        if (typeof registration?.userVerified === 'boolean') {
+          record.userVerified = registration.userVerified;
+        }
         send(response, 200, signed(id, record, source.key));
       } catch {
         send(response, 400, { error: '无法识别请求' });
